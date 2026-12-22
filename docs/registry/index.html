@@ -1,0 +1,4 @@
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name="referrer" content="no-referrer"><meta name=viewport content="width=device-width,initial-scale=1"><title>東京デザイナーハウス | 接続確認</title><main><h1>接続確認</h1><p>この画面では宿泊者情報を入力できません。</p><button>接続を確認</button><output></output></main><script>
+const output=document.querySelector('output');
+document.querySelector('button').onclick=async()=>{output.textContent='確認中';try{const r=await fetch('https://script.google.com/macros/s/AKfycbzF5cbeKpkWwUIr6PvKb-jI1y2qPdONGlS-WxsuGlxeJFVJQnrleW1V0Ccen4vCDJkQJg/exec',{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({op:'probe'})}); const data=await r.json();output.textContent=[r.status,r.type,r.redirected,new URL(r.url).hostname,data.status==='ready'?'OK':'NG'].join(' ')}catch(e){output.textContent=e.name}};
+</script></html>
